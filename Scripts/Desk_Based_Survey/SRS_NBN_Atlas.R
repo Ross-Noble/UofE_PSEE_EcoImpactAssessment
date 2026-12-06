@@ -27,3 +27,47 @@ south_clean <- south %>%
   distinct(scientific_name, .keep_all = TRUE)
 
 all_species <- bind_rows(north_clean, south_clean)
+
+# now prepare the species names for consistency
+all_species_clean <- all_species %>%
+  mutate(scientific_name_clean = str_trim(str_to_lower(scientific_name)))
+
+#load in the lookup references
+sbl_clean <-read.csv("C:/Users/Ross Noble/CodeDirectories/UofE_PSEE_EcoImpactAssessment/Data/Species_Records/Processed_Data/sbl_priority.csv")
+griis_clean <- read.csv("C:/Users/Ross Noble/CodeDirectories/UofE_PSEE_EcoImpactAssessment/Data/Species_Records/Processed_Data/nnss_invasive.csv")
+protected_clean <- read_csv(
+  "C:/Users/Ross Noble/CodeDirectories/UofE_PSEE_EcoImpactAssessment/Data/Species_Records/Processed_Data/protected_species.csv",
+  locale = locale(encoding = "Latin1") #encoding is necessary due to formatting issues
+)
+#prepare their names for consistency
+sbl_clean <- sbl_clean %>%
+  mutate(scientific_name_clean = str_trim(str_to_lower(scientific_name)))
+
+griis_clean <- griis_clean %>%
+  mutate(scientific_name_clean = str_trim(str_to_lower(scientific_name)))
+
+protected_clean <- protected_clean %>%
+  mutate(scientific_name_clean = str_trim(str_to_lower(current_taxon_name)))
+
+screened <- all_species_clean %>%
+  left_join(sbl_clean %>% select(scientific_name_clean, sbl_status = status),
+            by = "scientific_name_clean") %>%
+  left_join(griis_clean %>% select(scientific_name_clean, invasive_status = status),
+            by = "scientific_name_clean") %>%
+  left_join(protected_clean %>% select(scientific_name_clean, protected_status = status),
+            by = "scientific_name_clean")
+
+#add in rare endemics for consideration
+rare_endemic_species <- c("sorbus arranensis", "sorbus pseudofennica") #Arran whitebeam and cut-leaved whitebeam
+
+screened <- screened %>%
+  mutate(rarity_endemism = if_else(scientific_name_clean %in% rare_endemic_species, "Y", "N"))
+
+#now compile the list of "important species"
+important_species <- screened %>%
+  filter(!is.na(sbl_status) | !is.na(protected_status) | !is.na(invasive_status) | rarity_endemism == "Y") %>%
+  select(site, scientific_name,common_name,sbl_status,protected_status,invasive_status,rarity_endemism)
+
+outpath <- "C:/Users/Ross Noble/CodeDirectories/UofE_PSEE_EcoImpactAssessment/Data/Species_Records/Processed_Data/"
+
+#write.csv(important_species, file = paste(outpath,"Important_Species_Recorded_.csv"))
