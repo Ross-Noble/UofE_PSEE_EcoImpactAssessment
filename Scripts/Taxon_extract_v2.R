@@ -117,3 +117,5 @@ df
 
 df2 <- get_gbif_taxonomy(c("Deschampsia flexuosa","Sphagnum affine"))
 write.csv(df2, "C:/Users/Ross Noble/UofE EIA Files/VegGroup/VegGroupTaxonomy_extra.csv" )
+
+df <- get_gbif_taxonomy("Hylobates illiger")
