@@ -1,0 +1,69 @@
+<!DOCTYPE qgis PUBLIC 'http://mrcc.com/qgis.dtd' 'SYSTEM'>
+<qgis version="3.44.15-Solothurn">
+  <identifier>SG_NationalScenicAreas_1998</identifier>
+  <parentidentifier></parentidentifier>
+  <language>ENG</language>
+  <type>dataset</type>
+  <title>National Scenic Areas</title>
+  <abstract>National Scenic Areas are Scotland's only national landscape designation. They are those areas of land considered of national significance on the basis of their outstanding scenic interest which must be conserved as part of the country's natural heritage. They have been selected for their charachteristic features of scenery comprising a mixture of richly diverse landscapes including prominent landforms, coastline, sea and fresh water lochs, rivers, woodland and moorlands. NSA's were identified by the former Countryside Commission for Scotland and they are described in "Scotland's Scenic Heritage", published in 1978. No new areas have been identified since then. Most areas are in private ownership although the Forestry Commission has some sizeable land holdings. There are 40 NSA'a in Scotland covering 1 million hectares, which is 12.7% of Scotland.
+
+</abstract>
+  <keywords vocabulary="Search keys">
+    <keyword>Protected sites</keyword>
+    <keyword>Environment, Countryside Conservation</keyword>
+  </keywords>
+  <contact>
+    <contactAddress>
+      <type></type>
+      <address>Saughton House, Broomhouse Drive</address>
+      <city>Edinburgh</city>
+      <administrativearea>Scotland</administrativearea>
+      <postalcode>EH11 3XD</postalcode>
+      <country>GB</country>
+    </contactAddress>
+    <name>Spatial Data Management Team</name>
+    <organization>Scottish Government</organization>
+    <position>Spatial Data Management Team (SDMT), Information Management, Agriculture, Food and Rural Communities, DG Enterprise, Environment and Digital</position>
+    <voice></voice>
+    <fax></fax>
+    <email>SDMT@scotland.gsi.gov.uk</email>
+    <role></role>
+  </contact>
+  <links/>
+  <history>The dataset was digitised against Ordnance Survey 1:50K raster data in 1998. The dataset covers all NSA's including offshore extensions.</history>
+  <dates>
+    <date type="Created" value="1998-01-01T00:00:00"/>
+    <date type="Published" value="1998-01-01T00:00:00"/>
+  </dates>
+  <fees></fees>
+  <constraints type="Limitations of use">This dataset was digitised at 1:50K scale and follows the textual description in the Countryside Commission for Scotland publication 'Scotland's Scenic Heritage, published in 1978. The textual description contains ambiguities and the maps associated with the text (also in the publication) don't always agree.</constraints>
+  <encoding></encoding>
+  <crs>
+    <spatialrefsys nativeFormat="Wkt">
+      <wkt></wkt>
+      <proj4></proj4>
+      <srsid>0</srsid>
+      <srid>0</srid>
+      <authid></authid>
+      <description></description>
+      <projectionacronym></projectionacronym>
+      <ellipsoidacronym></ellipsoidacronym>
+      <geographicflag>false</geographicflag>
+    </spatialrefsys>
+  </crs>
+  <extent>
+    <spatial minx="-9.23737099999999955" maxx="-0.83132499999999998" dimensions="2" minz="0" miny="54.66653500000000321" maxy="60.8669620000000009" crs="EPSG:4326" maxz="0"/>
+    <temporal>
+      <period>
+        <start>1998-01-01T00:00:00Z</start>
+        <end></end>
+      </period>
+    </temporal>
+    <temporal>
+      <period>
+        <start></start>
+        <end></end>
+      </period>
+    </temporal>
+  </extent>
+</qgis>

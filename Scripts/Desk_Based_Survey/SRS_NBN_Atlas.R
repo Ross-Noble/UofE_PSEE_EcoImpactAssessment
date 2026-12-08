@@ -26,7 +26,11 @@ south_clean <- south %>%
   # filter(taxon_rank == c("species")) %>%   
   distinct(scientific_name, .keep_all = TRUE)
 
+#make into one dataframe
 all_species <- bind_rows(north_clean, south_clean)
+
+#export optional
+#write.csv(all_species, "C:/Users/Ross Noble/CodeDirectories/UofE_PSEE_EcoImpactAssessment/Data/Species_Records/Raw Data/Occurrence_Data/Species_Occurence_records_NBNA_all.csv")
 
 # now prepare the species names for consistency
 all_species_clean <- all_species %>%
