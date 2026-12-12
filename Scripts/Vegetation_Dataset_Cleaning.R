@@ -153,23 +153,54 @@ glimpse(target_notes_layer)
 #######################################################################################
 library(sf)
 
-#switch to planar geometry engine
-sf::sf_use_s2(FALSE)
-
 # load in phase 1 polygons
 habitat_polygons <- st_read("C:/Users/Ross Noble/CodeDirectories/UofE_PSEE_EcoImpactAssessment/Data/Spatial_Sites/Phase_1_Habitat/Phase1_Habitat_Polygons.shp")
 
-#convert to same CRS and make polygon geometries valid
-habitat_polygons <- st_transform(habitat_polygons, crs = 4326) %>%
-  st_make_valid()
+#make polygon geometries valid
+habitat_polygons <- habitat_polygons %>%  st_make_valid()
 
-#convert target notes to spatial points
-notes_sf <- target_notes_layer %>%
+#convert target notes to spatial points and convert CRS to match habitat mapping
+notes_sf_bng <- target_notes_layer %>%
   filter(!is.na(decimal_longitude), !is.na(decimal_latitude)) %>%
-  st_as_sf(coords = c("decimal_longitude", "decimal_latitude"), crs = 4326, remove = FALSE)
+  st_as_sf(coords = c("decimal_longitude", "decimal_latitude"), crs = 4326) %>%
+  st_transform(crs = 27700) #
 
 #conduct a spatial join: Attach a polygon ID to each point
-notes_joined <- st_join(notes_sf,habitat_polygons, join = st_within)
+notes_joined <- st_join(notes_sf_bng,habitat_polygons, join = st_within)
 
-#turn S2 spherical geometry back on
-sf::sf_use_s2(TRUE)
+# combine notes that fall in the same polygon
+notes_combined <- notes_joined %>%
+  mutate(
+    x_coord = st_coordinates(.)[,1],
+    y_coord = st_coordinates(.)[,2]
+  ) %>%
+  st_drop_geometry() %>%
+  group_by(fid) %>%
+  summarise(
+    site = first(site),
+    habitat_type = first(habitat_type),
+    Phase1_cod = first(Phase1_cod),
+    combined_notes = paste(unique(target_notes), collapse = " | "),
+    note_count = n(),
+    #take mean coordinate values as point location
+    x_coord = mean(x_coord, na.rm = TRUE),
+    y_coord = mean(y_coord, na.rm = TRUE)
+  )
+
+#check output
+glimpse(notes_combined)
+
+#convert combined notes back into spatial points
+notes_combined_sf <- notes_combined %>%
+  st_as_sf(coords = c("x_coord","y_coord"), crs = 27700) %>%
+  mutate(polygon_fid = fid) %>%
+  select(-fid) #drop fid layer so QGIS doesn't get confused
+
+#check it looks right
+plot(st_geometry(notes_combined_sf))
+
+#define output path
+outpath <- "C:/Users/Ross Noble/CodeDirectories/UofE_PSEE_EcoImpactAssessment/Data/Spatial_Sites/Phase_1_Habitat/"
+
+#st_write(notes_combined_sf, file.path(outpath,"target_notes_combined.gpkg"),
+         layer = "target_notes_combined", delete_layer = TRUE)
