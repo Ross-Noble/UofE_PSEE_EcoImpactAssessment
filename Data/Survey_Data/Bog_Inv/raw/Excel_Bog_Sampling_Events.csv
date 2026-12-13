@@ -1,0 +1,23 @@
+﻿eventID,eventDate,samplingProtocol,samplingEffort,sampleSizeValue,sampleSizeUnit,locationID,footprintWKT,footprintSRS,decimalLatitude,decimalLongitude,geodeticDatum,countryCode
+SS-INV-PD-139-1,9/13/2026,Pond Dipping ,6 x 10 pond dips,1,m²,playful.warping.clarifies,,,55.69698° N,5.28178° W,WGS 84,SCT
+SS-INV-PD-139-2,9/13/2026,Pond Dipping ,6 x 10 pond dips,1,m²,insulated.stays.rejoiced,,,55.69672° N,5.28257° W,WGS 84,SCT
+SS-INV-PD-139-3,9/13/2026,Pond Dipping ,6 x 10 pond dips,1,m²,dialect.unicorns.punch,,,55.69638° N,5.28257° W,WGS 84,SCT
+SS-INV-PD-149-1,9/14/2026,Pond Dipping ,6 x 10 pond dips,1,m²,roadblock.item.valve,,,55.69710° N,5.28124° W,WGS 84,SCT
+SS-INV-PD-149-2,9/14/2026,Pond Dipping ,6 x 10 pond dips,1,m²,mincing.mugs.reliving,,,55.69741° N,5.28186° W,WGS 84,SCT
+SS-INV-PD-149-3,9/14/2026,Pond Dipping ,6 x 10 pond dips,1,m²,papers.committee.pizza,,,55.69696° N,5.28194° W,WGS 84,SCT
+SS-INV-PD-149-4,9/14/2026,Pond Dipping ,6 x 10 pond dips,1,m²,cemented.blazers.lunge,,,55.69558° N,5.27824° W,WGS 84,SCT
+SS-INV-PD-149-5,9/14/2026,Pond Dipping ,6 x 10 pond dips,1,m²,clocks.ferrets.shapeless,,,55.69570° N,5.28012° W,WGS 84,SCT
+SS-INV-PD-149-6,9/14/2026,Pond Dipping ,6 x 10 pond dips,1,m²,brings.basis.plod,,,55.69560° N,5.27880° W,WGS 84,SCT
+SS-INV-KS-149-1,9/14/2026,Kick Sampling,6 x 10 kick samples,1,m²,equipment.synthetic.chill,,,55.69597° N,5.27955° W,WGS 84,SCT
+NS-INV-KS-159-1,9/15/2026,Kick Sampling,6 x 10 kick samples,1,m²,blur.shop.nudge,,,55.70232° N,5.26595° W,WGS 84,SCT
+,,,,,,,,,,,,
+,,,,,,,,,,,,
+,,,,,,,,,,,,
+,,,,,,,,,,,,
+,,,,,,,,,,,,
+,,,,,,,,,,,,
+,,,,,,,,,,,,
+,,,,,,,,,,,,
+,,,,,,,,,,,,
+,,,,,,,,,,,,
+,,,, ,,,,,,,,
