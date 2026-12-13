@@ -1,0 +1,31 @@
+﻿fid,site,habitat_type,Phase1_cod,combined_notes,note_count,polygon_fid
+1,north,Woodland,A1.1.1,gosh.sweetly.toads : beech grove | blur.shop.nudge: common frog present | beech present,3,3
+2,north,Mosaic: Semi-Improved Acidic Grassland-Heath,D5,"spruce sapling present, entire-leaved cotoneaster present | Many caterpillars present  | Small rhododendron present (about 50)",3,6
+3,north,Heathland,D1,deer scat every 10m,1,7
+4,north,Continuous Bracken,C1.1,understory of soft rush,1,11
+5,north,Mosaic: Semi-Improved Acidic Grassland-Heath,D5,Cladonia rangiferina present (reindeer moss),1,14
+6,north,Continuous Bracken,C1,"No understory | bramble understory, foxglove + tormentil (R)",2,15
+7,north,Mosaic: Semi-Improved Acidic Grassland-Heath-Bog,D6,"young rhododendron (R) | spreading.deciding.comically: muddy patch, heavy deer disturbance, scat, tracks  | episodes.gems.dugouts: wool chunks | unrated.deep.valid: bare peat, scat, evidence of grazing (flattened grass)",4,20
+8,north,Semi-improved Acidic Grassland,D1.1-B1.2,15 scattered bunches,1,25
+9,north,Mosaic: Semi-Improved Acidic Grassland-Heath,B1.2-D5,Rhododendron present (R-less than before) | wobbles.selection.rises: evidence of sheep bedding,2,27
+10,south,Broadleaved Woodland,A1.1.1,"Supports asterisk lichen and plait moss, more populous in West | Rhododendron occasional | Dominates Understory",3,28
+11,south,Mosaic: Scattered Bracken-Moorland,A1.1.1,Occasional rhododendron,1,29
+12,south,Mosaic: Scattered Bracken-Broadleaved Woodland,B4,"Invasive Rhododendron present with Frequent abundance | Area next to local back garden, may be influenced by gardening activities | Appear ungrazed | Heavy sheep scat, Deschampia flexuosa and Nardus stritca predominate",4,33
+13,south,Marsh/marshy grassland,B5,"Heavy sheep scat, Juncus effusus dominates, Deschampsia cespitosa abundant, Rhododendron present/ rare | Pterdium aquilinum predominates, Rhododendron present/rare",2,34
+14,south,Acidic grassland,B1.2,"Juncus squarrosus and Nardus stricta abundant, rhododendron present/rare, medium sheep and deer scat | Medium sheep scat, Juncus squarrosus and Molinia caerulea predominate, some broadleaved herbs present",2,35
+15,south,Neutral grassland?,B1.2,"Heavy deer and sheep scat, poor species assemblage, Deschampsia cespitosa frequent",1,37
+16,south,Scrub,A2.1,"Ulex europaeus dominates, stands of Rubus fruticosus, Crataegus monogyna and other broadleaved trees, Fraxinus excelsior w/ ash dieback, injurious weed ragwort",1,38
+17,south,Acidic grassland,B1.2,"Nardus stricta and Deschampsia flexuosa dominate, Sphagnum moss occasional, Molinia caerulea rare, heavy deer and sheep scat | Nardus stricta abundant, Deschampsia flexuosa frequent, Vaccinum myrtillus frequent, Sphagnum spp. frequent, Juncus effesus occasional, Molinia caerulea occcasional, Calluna vulgaris rare",2,39
+18,south,Continuous bracken,C1.1,Pteridium aquilinum predominates,1,40
+19,south,Acidic grassland,B1.2,"Nardus stricta abundant, Deschampsia cespitosa frequent, Juncus squarrosus occasional, Juncus effesus rare, Urtica dioca rare",1,41
+20,south,Wet modified bog,E1.7,"Molinia caerulea and Sphagnum spp. abundant, Galium saxatile and Juncus effesus occasional | Molinia caerulea predominates over Sphagnum spp., Rhododendron frequent, Juncus squarrosus frequent, Galium saxatile occasional, Juncus effesus occasional, Erica tetralix occasional",2,42
+21,south,Continuous Bracken,C1.1,Rhododendron Present | more common near disturbances,2,44
+22,south,Semi-Improved Acidic Grassland,B1.2-C1.2,"Hawthorns heavily grazed at the base | Rhododendron bushes present - occasional | Rhododendron present Abundant | Clustered by exposed stone | Rhododendron Present | Heavily grazed, smaller individuals more affected | Can indicate poor drainage | Small rhododendron stalks present, no large bushes | Golden Eagle spotted",9,47
+23,south,Semi-Improved Acidic Grassland,D6,Heavily grazed Hawthorne,1,48
+24,south,Semi-Improved Acidic Grassland,B1.2,Hawthorns heavily grazed | Heavily grazed smaller individuals,2,50
+25,south,Wet heath/acidic grassland mosaic,A1.3.1,"Nardus stricta abundant, Ulex frequent, Deschampsia flexuosa abundant, Ptredium frequent, Erica tetralix occasional, heavy deer and sheep scat",1,53
+26,south,Continuous Bracken,D6,"No crossleaf heather here, more bell heather, Rhododendron present ///grills.cost.encoding | Bog indicators near drainage paths",2,55
+27,south,Continuous Bracken,C1.1,"Occasional rhododendron | Pteridium aquilinum predominates, Erica cinerea occasional, Rubus fruticosa stands occasional, Erica tetralix rare, Ancient woodland indicator - Solidago virgaurea rare, broadleaved trees stands near river",2,56
+28,south,Wet Modified Bog,E1.7,"Rhododendron present Frequent | Certain areas are heavily inundated, with small puddles | dairies.reefs.horizons small pond | Heavily Inundated soil",4,59
+29,south,Wet Modified Bog,D6,"Invasive!! | Molinia caerulea and Nardus stricta predominate and Erica cinerea frequent, Rhododendron frequent ///cyclones.contact.tubes, Deschampsia cespitosa frequent, Crataegus monogyna occasional, Juncus effesus rare",2,60
+30,north,Mosaic: Semi-Improved Acidic Grassland-Bog,,"Scattered deer scat | Rhododendron present (R) | heavy deer scat, duration.fights.connects: pure gorse, gorse intermixed at boat.president.latitudes",3,
