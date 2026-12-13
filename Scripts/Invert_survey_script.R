@@ -1,8 +1,10 @@
+rm(list=ls())
 library(tidyverse)
 library(janitor)
+library(patchwork)
 
 #load in invert data
-filepath <- "C:/Users/Ross Noble/CodeDirectories/UofE_PSEE_EcoImpactAssessment/Data/Survey_Data/Inverts"
+filepath <- "C:/Users/Ross Noble/CodeDirectories/UofE_PSEE_EcoImpactAssessment/Data/Survey_Data/Inverts/raw"
 
 occ <- read.csv(file.path(filepath,"COMBINED INSECT DATA COPY(Associated Occurrences).csv")) %>%
   clean_names()
@@ -45,6 +47,8 @@ occ_parsed <- occ %>% mutate(
 glimpse(occ_parsed)
 occ_parsed$habitat_code
 
+# write.csv(occ_parsed, file = "C:/Users/Ross Noble/CodeDirectories/UofE_PSEE_EcoImpactAssessment/Data/Survey_Data/Inverts/processed/invert_occurrences_cleaned.csv")
+
 #subset to sweep-net data and collect metrics
 sweep_summary <- occ_parsed %>%
   filter(method == "Sweep Net", !is.na(habitat_type)) %>%
@@ -56,3 +60,72 @@ sweep_summary <- occ_parsed %>%
   )
 
 print(sweep_summary)
+
+#visualize taxa richness by habitat split by site
+TR_inv <- ggplot(sweep_summary, aes(x = habitat_type, y = taxa_richness, fill = site)) +
+  geom_col(position = "dodge") +
+  geom_text(aes(label = taxa_richness), position = position_dodge(width = 0.9), vjust = -0.4) +
+  scale_fill_manual(values = c("North" = "#2c3e50", "South" = "#7f8c8d")) +
+  labs(
+    title = "Non-Aquatic Macroinvertebrate Taxa Richness",
+    x = "Habitat Type",
+    y = "Number of Taxa Recorded",
+    fill = "Site"
+  ) +
+  theme_minimal(base_size = 13) +
+  theme(axis.text.x = element_text(angle = 30, hjust = 1))
+
+#visualize total abundance by habitat split by site
+TA_inv <- ggplot(sweep_summary, aes(x = habitat_type, y = total_abundance, fill = site)) +
+  geom_col(position = "dodge") +
+  geom_text(aes(label = total_abundance), position = position_dodge(width = 0.9), vjust = -0.4) +
+  scale_fill_manual(values = c("North" = "#2c3e50", "South" = "#7f8c8d")) +
+  labs(
+    title = "Non-Aquatic Macroinvertebrate Abundance",
+    x = "Habitat Type",
+    y = "Total Individuals Recorded",
+    fill = "Site"
+  ) +
+  theme_minimal(base_size = 13) +
+  theme(axis.text.x = element_text(angle = 30, hjust = 1))
+
+TR_inv + TA_inv
+
+#assess moth trap results separately
+moth_summary <- occ_parsed %>%
+  filter(method == "Moth Trap", !is.na(habitat_type)) %>%
+  group_by(site) %>%
+  summarize(
+    taxa_richness = n_distinct(scientific_name),
+    total_abundance = sum(organism_quantity, na.rm = TRUE)
+  )
+
+print(moth_summary)
+
+### assess under standardized effort ### AI assisted code
+
+# count number of unique sampling events per habitat/site using occ_parsed only
+events_parsed <- occ_parsed %>%
+  filter(method == "Sweep Net", !is.na(habitat_type)) %>%
+  distinct(site, habitat_type, event_id) %>%
+  count(site, habitat_type, name = "n_sampling_points")
+
+sweep_summary_standardised <- sweep_summary %>%
+  left_join(events_parsed, by = c("site", "habitat_type")) %>%
+  mutate(
+    richness_per_sample = round(taxa_richness / n_sampling_points, 2),
+    abundance_per_sample = round(total_abundance / n_sampling_points, 2)
+  )
+
+glimpse(sweep_summary_standardised)
+#write.csv(sweep_summary_standardised, "C:/Users/Ross Noble/CodeDirectories/UofE_PSEE_EcoImpactAssessment/Data/Survey_Data/Inverts/processed/invert_sweep_metrics.csv")
+
+#then plot moth abundance
+ggplot(moth_summary, aes(x = site, y = taxa_richness, fill = site)) +
+  geom_col(width = 0.5) +
+  geom_text(aes(label = taxa_richness), vjust = -0.5) +
+  scale_fill_manual(values = c("North" = "#2c3e50", "South" = "#7f8c8d")) +
+  labs(title = "Moth Trap Taxa Richness by Site", x = "Site", y = "Number of Taxa") +
+  theme_minimal(base_size = 13) +
+  ylim(0,30)+
+  theme(legend.position = "none")
